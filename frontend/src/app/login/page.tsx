@@ -5,7 +5,7 @@ export default function LoginPage() {
   return (
     <div className="flex flex-col min-h-svh w-full items-center justify-between gap-6">
       <div className="w-full bg-primary py-6">
-        <h1 className="text-8xl font-bold tracking-tight text-center">Welcome back</h1>
+        <h1 className="text-8xl font-bold tracking-tight text-center">Welcome Back</h1>
         <p className="text-2xl text-center text-white">
           Dishari Micro Credit Software Solution
         </p>

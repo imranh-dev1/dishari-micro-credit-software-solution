@@ -1,6 +1,5 @@
 "use client"
 
-import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
@@ -21,11 +20,12 @@ import {
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { loginSchema } from "@/validation"
+import { useLogin } from "@/hooks" 
+import { toast } from "sonner"
 
 type LoginInput = z.infer<typeof loginSchema>
 
-export function LoginForm() {
-  const [isLoading, setIsLoading] = useState(false)
+export function LoginForm() { 
 
   const {
     register,
@@ -39,20 +39,29 @@ export function LoginForm() {
     },
   })
 
-  const onSubmit = async (data: LoginInput) => {
-    try {
-      setIsLoading(true)
+  const {mutate: login, isPending} = useLogin()
 
-      console.log("Login Data:", data)
+const onSubmit = (data: LoginInput) => {
+  const { email, password } = data
 
-      // TODO: Call your login API here
+  login({ email, password }, {
+      onSuccess: (response) => {
+        toast.success(response.message || "Login successful!") 
+        console.log(response)
+      },
 
-    } catch (error) {
-      console.error("Login failed:", error)
-    } finally {
-      setIsLoading(false)
+      onError: (error) => {
+
+        console.log(error);
+        
+
+        toast.error(
+          error.message || "Invalid email or password"
+        )
+      },
     }
-  }
+  )
+}
 
   return (
     <div className="flex flex-col gap-6">
@@ -120,9 +129,9 @@ export function LoginForm() {
                 <Button
                   type="submit"
                   className="w-full"
-                  disabled={isLoading}
+                  disabled={isPending}
                 >
-                  {isLoading ? "Logging in..." : "Login"}
+                  {isPending ? "Logging in..." : "Login"}
                 </Button>
               </Field>
             </FieldGroup>

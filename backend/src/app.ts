@@ -8,6 +8,8 @@ import config from "./app/config";
 import cookieParser from "cookie-parser";
 import httpStatus from "http-status";
 import { AuthRoutes } from "./app/module/auth/auth.route";
+import { globalErrorHandler } from "./app/middleware/globalErrorHandler";
+import { notFound } from "./app/middleware/notFound";
 
 const app: Application = express();
 
@@ -32,5 +34,8 @@ app.get("/", (req: Request, res: Response) => {
 		message: "Welcome to Dishari micro credit solution API Server..",
 	});
 });
+
+app.use(globalErrorHandler);
+app.use(notFound);
 
 export default app;
