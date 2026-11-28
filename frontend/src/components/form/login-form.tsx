@@ -22,6 +22,7 @@ import { Input } from "@/components/ui/input"
 import { loginSchema } from "@/validation"
 import { useLogin } from "@/hooks" 
 import { toast } from "sonner"
+import { useRouter } from "next/navigation"
 
 type LoginInput = z.infer<typeof loginSchema>
 
@@ -34,12 +35,13 @@ export function LoginForm() {
   } = useForm<LoginInput>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      email: "",
-      password: "",
+      email: "imranh.dev1@gmail.com",
+      password: "imranh.dev1",
     },
   })
 
   const {mutate: login, isPending} = useLogin()
+  const router = useRouter()
 
 const onSubmit = (data: LoginInput) => {
   const { email, password } = data
@@ -47,7 +49,7 @@ const onSubmit = (data: LoginInput) => {
   login({ email, password }, {
       onSuccess: (response) => {
         toast.success(response.message || "Login successful!") 
-        console.log(response)
+        router.push("/dashboard")
       },
 
       onError: (error) => {

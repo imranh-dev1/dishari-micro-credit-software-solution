@@ -12,4 +12,7 @@ export default {
 	jwt_refresh_secret: process.env.JWT_REFRESH_TOKEN_SECRET!,
 	jwt_access_expires_in: process.env.JWT_ACCESS_TOKEN_EXPIRES_IN!,
 	jwt_refresh_expires_in: process.env.JWT_REFRESH_TOKEN_EXPIRES_IN!,
+
+	ceo_email: process.env.CEO_EMAIL!,
+	ceo_password: process.env.CEO_PASSWORD!,
 };
