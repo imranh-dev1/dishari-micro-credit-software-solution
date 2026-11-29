@@ -4,4 +4,4 @@ export default function CeoPage() {
       <h1>CeoPage</h1>
     </div>
   );
-}   
+}

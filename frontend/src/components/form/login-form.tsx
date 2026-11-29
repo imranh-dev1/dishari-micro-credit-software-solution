@@ -1,33 +1,28 @@
-"use client"
+"use client";
 
-import { useForm } from "react-hook-form"
-import { zodResolver } from "@hookform/resolvers/zod"
-import { z } from "zod"
-import Link from "next/link"
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import Link from "next/link";
 
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
-import {
-  Field,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
-import { loginSchema } from "@/validation"
-import { useLogin } from "@/hooks" 
-import { toast } from "sonner"
-import { useRouter } from "next/navigation"
+} from "@/components/ui/card";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { loginSchema } from "@/validation";
+import { useLogin } from "@/hooks";
+import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
-type LoginInput = z.infer<typeof loginSchema>
+type LoginInput = z.infer<typeof loginSchema>;
 
-export function LoginForm() { 
-
+export function LoginForm() {
   const {
     register,
     handleSubmit,
@@ -38,32 +33,30 @@ export function LoginForm() {
       email: "imranh.dev1@gmail.com",
       password: "imranh.dev1",
     },
-  })
+  });
 
-  const {mutate: login, isPending} = useLogin()
-  const router = useRouter()
+  const { mutate: login, isPending } = useLogin();
+  const router = useRouter();
 
-const onSubmit = (data: LoginInput) => {
-  const { email, password } = data
+  const onSubmit = (data: LoginInput) => {
+    const { email, password } = data;
 
-  login({ email, password }, {
-      onSuccess: (response) => {
-        toast.success(response.message || "Login successful!") 
-        router.push("/dashboard")
+    login(
+      { email, password },
+      {
+        onSuccess: (response) => {
+          toast.success(response.message || "Login successful!");
+          router.push("/dashboard");
+        },
+
+        onError: (error) => {
+          console.log(error);
+
+          toast.error(error.message || "Invalid email or password");
+        },
       },
-
-      onError: (error) => {
-
-        console.log(error);
-        
-
-        toast.error(
-          error.message || "Invalid email or password"
-        )
-      },
-    }
-  )
-}
+    );
+  };
 
   return (
     <div className="flex flex-col gap-6">
@@ -99,9 +92,7 @@ const onSubmit = (data: LoginInput) => {
 
               <Field>
                 <div className="flex items-center">
-                  <FieldLabel htmlFor="password">
-                    Password
-                  </FieldLabel>
+                  <FieldLabel htmlFor="password">Password</FieldLabel>
 
                   <Link
                     className="ml-auto text-sm underline-offset-4 hover:underline"
@@ -128,11 +119,7 @@ const onSubmit = (data: LoginInput) => {
               </Field>
 
               <Field>
-                <Button
-                  type="submit"
-                  className="w-full"
-                  disabled={isPending}
-                >
+                <Button type="submit" className="w-full" disabled={isPending}>
                   {isPending ? "Logging in..." : "Login"}
                 </Button>
               </Field>
@@ -141,5 +128,5 @@ const onSubmit = (data: LoginInput) => {
         </CardContent>
       </Card>
     </div>
-  )
+  );
 }

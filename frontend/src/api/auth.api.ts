@@ -1,13 +1,13 @@
 import apiClient from "@/lib/apiClient";
 
 export function userLogin(payload: { email: string; password: string }) {
-    return apiClient("/auth/login", { method: "POST", body: payload });
+  return apiClient("/auth/login", { method: "POST", body: payload });
 }
 
 export function getMe() {
-    return apiClient("/auth/me", { method: "GET" });
+  return apiClient("/auth/me", { method: "GET" });
 }
 
 export function logout() {
-    return apiClient("/auth/logout", { method: "POST" });
+  return apiClient("/auth/logout", { method: "POST" });
 }
